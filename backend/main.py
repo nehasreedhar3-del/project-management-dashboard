@@ -1,6 +1,13 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="Project Management Dashboard")
+from backend.core.config import settings
+
+
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    debug=settings.debug,
+)
 
 
 @app.get("/")
