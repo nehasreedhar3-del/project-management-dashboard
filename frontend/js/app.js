@@ -5,7 +5,7 @@ const projectForm = document.getElementById("projectForm");
 const projectModal = document.getElementById("projectModal");
 
 
-// Load projects from the backend
+// Load projects
 async function loadProjects() {
     try {
         const response = await fetch(API_URL);
@@ -42,15 +42,9 @@ function displayProjects(projects) {
         const card = document.createElement("div");
         card.className = "project-card";
 
-        const safeName = escapeHTML(project.name);
-        const safeDescription = escapeHTML(
-            project.description || "No description provided."
-        );
-
         card.innerHTML = `
-            <h3>${safeName}</h3>
-
-            <p>${safeDescription}</p>
+            <h3>${escapeHTML(project.name)}</h3>
+            <p>${escapeHTML(project.description || "No description provided.")}</p>
 
             <div class="project-card-footer">
                 <span class="status ${project.status}">
@@ -58,8 +52,8 @@ function displayProjects(projects) {
                 </span>
 
                 <div class="project-actions">
-                    <button onclick="toggleStatus(${project.id}, '${project.status}')">
-                        Update
+                    <button onclick="editProject(${project.id})">
+                        Edit
                     </button>
 
                     <button onclick="deleteProject(${project.id})">
@@ -74,7 +68,7 @@ function displayProjects(projects) {
 }
 
 
-// Prevent user input from being interpreted as HTML
+// Escape HTML
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, character => {
         const entities = {
@@ -90,7 +84,7 @@ function escapeHTML(value) {
 }
 
 
-// Format project status
+// Format status
 function formatStatus(status) {
     return status.replace("_", " ").replace(/\b\w/g, letter =>
         letter.toUpperCase()
@@ -98,7 +92,7 @@ function formatStatus(status) {
 }
 
 
-// Update dashboard statistics
+// Update statistics
 function updateStatistics(projects) {
     document.getElementById("totalProjects").textContent = projects.length;
 
@@ -110,9 +104,52 @@ function updateStatistics(projects) {
 }
 
 
-// Create a new project
+// Open modal for creating a project
+function openCreateModal() {
+    projectForm.reset();
+
+    document.getElementById("projectId").value = "";
+    document.getElementById("modalTitle").textContent = "Create New Project";
+    document.getElementById("submitButton").textContent = "Create Project";
+
+    projectModal.classList.add("show");
+}
+
+
+// Open modal with existing project details
+async function editProject(projectId) {
+    try {
+        const response = await fetch(`${API_URL}${projectId}`);
+
+        if (!response.ok) {
+            throw new Error("Could not retrieve project");
+        }
+
+        const project = await response.json();
+
+        document.getElementById("projectId").value = project.id;
+        document.getElementById("projectName").value = project.name;
+        document.getElementById("projectDescription").value =
+            project.description || "";
+        document.getElementById("projectStatus").value = project.status;
+
+        document.getElementById("modalTitle").textContent = "Edit Project";
+        document.getElementById("submitButton").textContent = "Save Changes";
+
+        projectModal.classList.add("show");
+
+    } catch (error) {
+        alert("Unable to load project details.");
+        console.error(error);
+    }
+}
+
+
+// Create or update project
 projectForm.addEventListener("submit", async event => {
     event.preventDefault();
+
+    const projectId = document.getElementById("projectId").value;
 
     const project = {
         name: document.getElementById("projectName").value.trim(),
@@ -125,9 +162,12 @@ projectForm.addEventListener("submit", async event => {
         return;
     }
 
+    const method = projectId ? "PUT" : "POST";
+    const url = projectId ? `${API_URL}${projectId}` : API_URL;
+
     try {
-        const response = await fetch(API_URL, {
-            method: "POST",
+        const response = await fetch(url, {
+            method: method,
             headers: {
                 "Content-Type": "application/json"
             },
@@ -135,51 +175,21 @@ projectForm.addEventListener("submit", async event => {
         });
 
         if (!response.ok) {
-            throw new Error("Could not create project");
+            throw new Error("Could not save project");
         }
 
-        projectForm.reset();
         closeProjectModal();
+        projectForm.reset();
         loadProjects();
 
     } catch (error) {
-        alert("Unable to create project.");
+        alert("Unable to save project.");
         console.error(error);
     }
 });
 
 
-// Update project status
-async function toggleStatus(projectId, currentStatus) {
-    const nextStatus = currentStatus === "completed"
-        ? "active"
-        : "completed";
-
-    try {
-        const response = await fetch(`${API_URL}${projectId}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                status: nextStatus
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("Could not update project");
-        }
-
-        loadProjects();
-
-    } catch (error) {
-        alert("Unable to update project.");
-        console.error(error);
-    }
-}
-
-
-// Delete a project
+// Delete project
 async function deleteProject(projectId) {
     const confirmed = confirm("Are you sure you want to delete this project?");
 
@@ -204,20 +214,25 @@ async function deleteProject(projectId) {
 
 
 // Modal controls
-document.getElementById("openModal").addEventListener("click", () => {
-    projectModal.classList.add("show");
-});
+document.getElementById("openModal").addEventListener("click", openCreateModal);
 
-document.getElementById("closeModal").addEventListener("click", closeProjectModal);
+document.getElementById("closeModal").addEventListener(
+    "click",
+    closeProjectModal
+);
 
-document.getElementById("cancelModal").addEventListener("click", closeProjectModal);
+document.getElementById("cancelModal").addEventListener(
+    "click",
+    closeProjectModal
+);
+
 
 function closeProjectModal() {
     projectModal.classList.remove("show");
 }
 
 
-// Close modal when clicking outside it
+// Close modal when clicking outside
 projectModal.addEventListener("click", event => {
     if (event.target === projectModal) {
         closeProjectModal();
@@ -225,5 +240,5 @@ projectModal.addEventListener("click", event => {
 });
 
 
-// Load projects when the page opens
+// Initial load
 loadProjects();

@@ -12,7 +12,6 @@
 
     <div class="app-container">
 
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="brand">
                 <div class="brand-icon">P</div>
@@ -31,7 +30,6 @@
             </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
 
             <header class="topbar">
@@ -46,7 +44,6 @@
                 </div>
             </header>
 
-            <!-- Welcome Section -->
             <section class="welcome-section">
                 <div>
                     <h2>Welcome to your workspace</h2>
@@ -58,7 +55,6 @@
                 </button>
             </section>
 
-            <!-- Statistics -->
             <section class="stats-grid">
 
                 <div class="stat-card">
@@ -81,7 +77,6 @@
 
             </section>
 
-            <!-- Projects -->
             <section class="projects-section" id="projects">
 
                 <div class="section-header">
@@ -100,17 +95,19 @@
         </main>
     </div>
 
-    <!-- New Project Modal -->
+    <!-- Create / Edit Project Modal -->
     <div class="modal-overlay" id="projectModal">
 
         <div class="modal">
 
             <div class="modal-header">
-                <h2>Create New Project</h2>
+                <h2 id="modalTitle">Create New Project</h2>
                 <button class="close-button" id="closeModal">&times;</button>
             </div>
 
             <form id="projectForm">
+
+                <input type="hidden" id="projectId">
 
                 <label for="projectName">Project Name</label>
                 <input
@@ -135,13 +132,23 @@
                 </select>
 
                 <div class="modal-actions">
-                    <button type="button" class="secondary-button" id="cancelModal">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="cancelModal"
+                    >
                         Cancel
                     </button>
 
-                    <button type="submit" class="primary-button">
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="submitButton"
+                    >
                         Create Project
                     </button>
+
                 </div>
 
             </form>
