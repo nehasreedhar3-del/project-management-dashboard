@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectFlow | Project Management</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">P</div>
+                <h2>ProjectFlow</h2>
+            </div>
+
+            <nav>
+                <p class="nav-label">WORKSPACE</p>
+                <a href="#" class="nav-item active">▦ Dashboard</a>
+                <a href="#projects" class="nav-item">▣ Projects</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Project Management</p>
+                <span>Version 1.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / Dashboard</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">N</div>
+                    <span>My Workspace</span>
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div>
+                    <h2>Welcome to your workspace</h2>
+                    <p>Track your projects and keep your work organized.</p>
+                </div>
+
+                <button class="primary-button" id="openModal">
+                    + New Project
+                </button>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">0</h2>
+                    <span>All projects</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Active Projects</p>
+                    <h2 id="activeProjects">0</h2>
+                    <span>Currently in progress</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed Projects</p>
+                    <h2 id="completedProjects">0</h2>
+                    <span>Successfully completed</span>
+                </div>
+
+            </section>
+
+            <!-- Projects -->
+            <section class="projects-section" id="projects">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Your Projects</h2>
+                        <p>Manage and track your ongoing work.</p>
+                    </div>
+                </div>
+
+                <div id="projectList" class="project-grid">
+                    <p class="loading-message">Loading projects...</p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- New Project Modal -->
+    <div class="modal-overlay" id="projectModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="close-button" id="closeModal">&times;</button>
+            </div>
+
+            <form id="projectForm">
+
+                <label for="projectName">Project Name</label>
+                <input
+                    type="text"
+                    id="projectName"
+                    placeholder="Enter project name"
+                    required
+                >
+
+                <label for="projectDescription">Description</label>
+                <textarea
+                    id="projectDescription"
+                    placeholder="Describe your project"
+                    rows="4"
+                ></textarea>
+
+                <label for="projectStatus">Status</label>
+                <select id="projectStatus">
+                    <option value="active">Active</option>
+                    <option value="completed">Completed</option>
+                    <option value="on_hold">On Hold</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-button">
+                        Create Project
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+
+</body>
+</html>
