@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ProjectFlow | Project Management</title>
-
     <link rel="stylesheet" href="/css/style.css">
 </head>
-
 <body>
 
     <div class="app-container">
@@ -20,89 +18,254 @@
 
             <nav>
                 <p class="nav-label">WORKSPACE</p>
-                <a href="#" class="nav-item active">▦ Dashboard</a>
-                <a href="#projects" class="nav-item">▣ Projects</a>
+                <a href="/" id="dashboardNav" class="nav-item active">Dashboard</a>
             </nav>
 
             <div class="sidebar-footer">
                 <p>Project Management</p>
-                <span>Version 1.0</span>
+                <span>Your workspace</span>
             </div>
         </aside>
 
         <main class="main-content">
 
+            <!-- Top Navigation -->
+
             <header class="topbar">
                 <div>
-                    <p class="breadcrumb">Workspace / Dashboard</p>
-                    <h1>Dashboard</h1>
+                    <p class="breadcrumb">Workspace / Overview</p>
+                    <h1 id="pageTitle">Dashboard</h1>
                 </div>
 
                 <div class="user-profile">
                     <div class="avatar">N</div>
-                    <span>My Workspace</span>
+                    Workspace
                 </div>
             </header>
 
-            <section class="welcome-section">
-                <div>
-                    <h2>Welcome to your workspace</h2>
-                    <p>Track your projects and keep your work organized.</p>
-                </div>
 
-                <button class="primary-button" id="openModal">
-                    + New Project
-                </button>
-            </section>
+            <!-- Dashboard View -->
 
-            <section class="stats-grid">
+            <section id="dashboardView">
 
-                <div class="stat-card">
-                    <p>Total Projects</p>
-                    <h2 id="totalProjects">0</h2>
-                    <span>All projects</span>
-                </div>
-
-                <div class="stat-card">
-                    <p>Active Projects</p>
-                    <h2 id="activeProjects">0</h2>
-                    <span>Currently in progress</span>
-                </div>
-
-                <div class="stat-card">
-                    <p>Completed Projects</p>
-                    <h2 id="completedProjects">0</h2>
-                    <span>Successfully completed</span>
-                </div>
-
-            </section>
-
-            <section class="projects-section" id="projects">
-
-                <div class="section-header">
+                <section class="welcome-section">
                     <div>
-                        <h2>Your Projects</h2>
-                        <p>Manage and track your ongoing work.</p>
+                        <h2>Welcome to ProjectFlow</h2>
+                        <p>Manage your projects and track your progress.</p>
                     </div>
+
+                    <button id="openModal" class="primary-button">
+                        + New Project
+                    </button>
+                </section>
+
+                <!-- Project Statistics -->
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Projects</p>
+                        <h2 id="totalProjects">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Active Projects</p>
+                        <h2 id="activeProjects">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Completed Projects</p>
+                        <h2 id="completedProjects">0</h2>
+                    </div>
+
+                </section>
+
+
+                <!-- Dashboard Task Analytics -->
+
+                <section class="projects-section">
+
+                    <div class="section-header">
+                        <h2>Task Analytics</h2>
+                        <p>An overview of tasks across all your projects.</p>
+                    </div>
+
+                    <section class="stats-grid">
+
+                        <div class="stat-card">
+                            <p>Total Tasks</p>
+                            <h2 id="analyticsTotalTasks">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Pending Tasks</p>
+                            <h2 id="analyticsPendingTasks">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Overdue Tasks</p>
+                            <h2 id="analyticsOverdueTasks">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Completion Rate</p>
+                            <h2 id="analyticsCompletionRate">0%</h2>
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- Projects -->
+
+                <section class="projects-section">
+
+                    <div class="section-header">
+                        <h2>Your Projects</h2>
+                        <p>View and manage all your projects.</p>
+                    </div>
+
+                    <div class="project-controls">
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search projects..."
+                        >
+
+                        <select id="statusFilter">
+                            <option value="all">All Projects</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                            <option value="on_hold">On Hold</option>
+                        </select>
+
+                    </div>
+
+                    <div class="project-grid" id="projectList">
+                        <p class="loading-message">Loading projects...</p>
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- Task Management View -->
+
+            <section id="taskView" hidden>
+
+                <div class="welcome-section">
+
+                    <div>
+                        <button
+                            type="button"
+                            id="backToDashboard"
+                            class="secondary-button"
+                        >
+                            ← Back to Projects
+                        </button>
+
+                        <h2 id="selectedProjectName">Project Tasks</h2>
+
+                        <p id="selectedProjectDescription">
+                            Manage tasks for this project.
+                        </p>
+                    </div>
+
+                    <button id="openTaskModal" class="primary-button">
+                        + New Task
+                    </button>
+
                 </div>
 
-                <div id="projectList" class="project-grid">
-                    <p class="loading-message">Loading projects...</p>
-                </div>
+
+                <!-- Task Statistics -->
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Project Progress</p>
+                        <h2 id="projectProgress">0%</h2>
+                    </div>
+
+                </section>
+
+
+                <!-- Task List -->
+
+                <section class="projects-section">
+
+                    <div class="section-header">
+                        <h2>Project Tasks</h2>
+                        <p>Track and manage your project activities.</p>
+                    </div>
+
+                    <div class="task-controls">
+
+                        <select id="taskStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="todo">To Do</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+
+                        <select id="taskPriorityFilter">
+                            <option value="all">All Priorities</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+
+                        <select id="taskSort">
+                            <option value="default">Sort By</option>
+                            <option value="title">Title (A–Z)</option>
+                            <option value="due_date">Due Date (Earliest First)</option>
+                            <option value="priority">Priority (High to Low)</option>
+                        </select>
+
+                    </div>
+
+                    <div id="taskList" class="task-list">
+                        <p class="loading-message">Loading tasks...</p>
+                    </div>
+
+                </section>
 
             </section>
 
         </main>
+
     </div>
 
-    <!-- Create / Edit Project Modal -->
+
+    <!-- Create/Edit Project Modal -->
+
     <div class="modal-overlay" id="projectModal">
 
         <div class="modal">
 
             <div class="modal-header">
                 <h2 id="modalTitle">Create New Project</h2>
-                <button class="close-button" id="closeModal">&times;</button>
+
+                <button
+                    type="button"
+                    id="closeModal"
+                    class="close-button"
+                >
+                    &times;
+                </button>
             </div>
 
             <form id="projectForm">
@@ -110,14 +273,17 @@
                 <input type="hidden" id="projectId">
 
                 <label for="projectName">Project Name</label>
+
                 <input
                     type="text"
                     id="projectName"
                     placeholder="Enter project name"
                     required
+                    maxlength="100"
                 >
 
                 <label for="projectDescription">Description</label>
+
                 <textarea
                     id="projectDescription"
                     placeholder="Describe your project"
@@ -125,6 +291,7 @@
                 ></textarea>
 
                 <label for="projectStatus">Status</label>
+
                 <select id="projectStatus">
                     <option value="active">Active</option>
                     <option value="completed">Completed</option>
@@ -135,16 +302,16 @@
 
                     <button
                         type="button"
-                        class="secondary-button"
                         id="cancelModal"
+                        class="secondary-button"
                     >
                         Cancel
                     </button>
 
                     <button
                         type="submit"
-                        class="primary-button"
                         id="submitButton"
+                        class="primary-button"
                     >
                         Create Project
                     </button>
@@ -154,7 +321,101 @@
             </form>
 
         </div>
+
     </div>
+
+
+    <!-- Create/Edit Task Modal -->
+
+    <div class="modal-overlay" id="taskModal">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h2 id="taskModalTitle">Create New Task</h2>
+
+                <button
+                    type="button"
+                    id="closeTaskModal"
+                    class="close-button"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="taskForm">
+
+                <input type="hidden" id="taskId">
+
+                <label for="taskTitle">Task Title</label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter task title"
+                    required
+                    maxlength="150"
+                >
+
+                <label for="taskDescription">Description</label>
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Describe the task"
+                    rows="4"
+                ></textarea>
+
+                <label for="taskStatus">Status</label>
+
+                <select id="taskStatus">
+                    <option value="todo">To Do</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <label for="taskPriority">Priority</label>
+
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <label for="taskDueDate">Due Date</label>
+
+                <input
+                    type="date"
+                    id="taskDueDate"
+                >
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancelTaskModal"
+                        class="secondary-button"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="taskSubmitButton"
+                        class="primary-button"
+                    >
+                        Create Task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 
     <script src="/js/app.js"></script>
 

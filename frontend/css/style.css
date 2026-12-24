@@ -1,3 +1,4 @@
+```css
 /* Global Styles */
 * {
     margin: 0;
@@ -445,3 +446,208 @@ button {
         grid-template-columns: 1fr;
     }
 }
+
+/* Task Management */
+
+.project-controls,
+.task-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.project-controls input,
+.project-controls select,
+.task-controls select {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: white;
+}
+
+.project-controls input {
+    flex: 1;
+}
+
+.project-controls select,
+.task-controls select {
+    min-width: 150px;
+}
+
+.project-controls input:focus,
+.project-controls select:focus,
+.task-controls select:focus {
+    border-color: var(--primary);
+}
+
+.view-tasks-button {
+    background: #efefff;
+    color: var(--primary);
+    border: none;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.view-tasks-button:hover {
+    background: #e2e0ff;
+}
+
+.task-list {
+    display: grid;
+    gap: 14px;
+}
+
+.task-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 19px;
+    background: white;
+}
+
+.task-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.task-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.task-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+.task-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #f0f1f6;
+    color: var(--text-secondary);
+}
+
+.task-status.todo {
+    background: #fff3df;
+    color: #a66a13;
+}
+
+.task-status.in_progress {
+    background: #e9eaff;
+    color: #5148c7;
+}
+
+.task-status.completed {
+    background: #e9f8ef;
+    color: #25834b;
+}
+
+.task-priority.low {
+    background: #e9f8ef;
+    color: #25834b;
+}
+
+.task-priority.medium {
+    background: #fff3df;
+    color: #a66a13;
+}
+
+.task-priority.high {
+    background: #ffe9e9;
+    color: #c03939;
+}
+
+.task-due-date {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.task-actions button {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.task-actions button:hover {
+    background: #f4f4fa;
+}
+
+.progress-track {
+    height: 8px;
+    background: #eeeef5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .project-controls,
+    .task-controls {
+        flex-direction: column;
+    }
+
+    .project-controls input,
+    .project-controls select,
+    .task-controls select {
+        width: 100%;
+    }
+
+    .task-card-header {
+        flex-direction: column;
+    }
+}
+
+/* Dashboard Analytics Layout */
+.projects-section .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .projects-section .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .projects-section .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+```

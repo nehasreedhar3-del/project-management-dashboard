@@ -5,6 +5,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.api.projects import router as projects_router
+from backend.api.tasks import router as tasks_router
+from backend.api.analytics import router as analytics_router
 from backend.core.config import settings
 
 
@@ -30,8 +32,10 @@ app.mount(
     name="js",
 )
 
-# Project API
+# Register API routes
 app.include_router(projects_router)
+app.include_router(tasks_router)
+app.include_router(analytics_router)
 
 
 # Serve dashboard homepage
